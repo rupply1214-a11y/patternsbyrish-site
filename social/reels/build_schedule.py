@@ -10,6 +10,7 @@ TAGS={
  "xmas":"#christmasdress #christmassewing #holidaysewing #sewingpattern #pdfsewingpattern #dressmaking #sewingreels #memade #handmadechristmas #sewist",
  "journey":"#fabric #slowfashion #sustainablefashion #fromscratch #sewing #sewingreels #handmade #textile #memade #pdfsewingpattern",
  "toon":"#sewinghumor #sewingfun #sewingmachine #sewing #sewingreels #dressmaking #animation #sewist #handmade #pdfsewingpattern",
+ "tips":"#sewingtips #sewinghacks #sewingforbeginners #learntosew #sewing101 #sewingreels #sewist #isew #memade #pdfsewingpattern",
  "mini":"#miniatureworld #tinyworld #sewing #sewingmachine #sewingreels #satisfying #sewingfun #handmade #sewist #pdfsewingpattern",
 }
 # label, date, hook, body, tagset, link (or None), link_label
@@ -57,14 +58,23 @@ R=[
 ("RL42_Sketch_PartyDress","2027-01-05","From a pencil sketch to the party of the year 🖤","A quick sketch, black velvet and puff sleeves, then all eyes on her. Sew your own party dress.","dress",SHOP,"Shop PDF sewing patterns"),
 ("RL43_Pixar_GrandmaLesson","2027-01-06","Grandma's first sewing lesson ❤️🧸","A torn teddy, an old sewing machine and the sweetest lesson. Who taught you to sew?","toon",None,None),
 ("RL41_Vintage_RedFeatherweight","2027-01-07","This tiny red machine sews a whole apron 🍒","A vintage red portable, mint gingham and a sunny kitchen. Small machine, big joy.","vintage",None,None),
+("TP01_Tip_TestSquare","2026-12-04","Your PDF pattern doesn't fit? Check this first 📏","Print page 1 at 100% / Actual size and measure the test square before you cut. If it's off, turn off \"fit to page\" in your printer settings.","tips",None,None),
+("TP02_Tip_PreWash","2026-12-09","Your new dress shrank after one wash? 😩","Cotton and linen can shrink in the first wash. Wash and dry your fabric the way you'll wash the finished garment, then cut.","tips",None,None),
+("TP03_Tip_ChangeNeedle","2026-12-14","Skipped stitches? It's probably your needle 🪡","A dull needle skips stitches and pulls threads. Fit a new one about every 8 hours of sewing, or at the start of each project.","tips",None,None),
+("TP04_Tip_ClipNotch","2026-12-19","The secret to smooth curved seams ✂️","Inward curves: clip into the seam allowance. Outward curves: cut small notches. Never cut through your stitching.","tips",None,None),
+("TP05_Tip_StayStitch","2026-12-29","Stop your necklines from stretching 🧵","Stay-stitch curved edges right after cutting: one line inside the seam allowance, about 3 mm (1/8 in) from the seam line.","tips",None,None),
+("TP06_Tip_BallpointNeedle","2027-01-03","Holes in your knit fabric? Try this 🪡","A ballpoint needle has a rounded tip that slides between knit fibres. Use it for jersey, rib and other knits.","tips",None,None),
+("TP07_Tip_PressDontIron","2027-01-08","Press, don't iron! Here's why 🔥","Lift the iron and press straight down. Sliding it can stretch your fabric. Press each seam before you cross it with another.","tips",None,None),
+("TP08_Tip_Grainline","2027-01-13","Why does my top twist? 🤔","Lay the grainline arrow parallel to the selvage and measure both ends to the selvage. Same distance means it's on grain.","tips",None,None),
 ]
 TH=json.load(open("social/reels/thumb_offsets.json"))
 out=[]
 for lab,d,hook,body,ts,link,ll in R:
     k=lab.split('_')[0]
-    cap=f"{hook}\n\n{body}\n\n🧵 PDF sewing patterns in sizes XS–5XL by PatternsByRish. Link in bio.\n\nWould you sew this? Tell us below 👇\n\n{TAGS[ts]}"
+    ask="Save this tip for your next project 📌 Which tip should we share next? 👇" if ts=="tips" else "Would you sew this? Tell us below 👇"
+    cap=f"{hook}\n\n{body}\n\n🧵 PDF sewing patterns in sizes XS–5XL by PatternsByRish. Link in bio.\n\n{ask}\n\n{TAGS[ts]}"
     fbtags=' '.join(TAGS[ts].split()[:6])
-    fb=f"{hook}\n\n{body}\n\n🛒 {ll or 'Shop PDF sewing patterns'}: {link or SHOP}\n\nWould you sew this? Tell us below 👇\n\n{fbtags}"
+    fb=f"{hook}\n\n{body}\n\n🛒 {ll or 'Shop PDF sewing patterns'}: {link or SHOP}\n\n{ask}\n\n{fbtags}"
     out.append(dict(date=d,label=lab,video=BASE+k+".mp4",cover=BASE+k+".jpg",thumb_offset=TH.get(k,5000),caption=cap,fb_caption=fb,link=link or SHOP,title=hook))
 assert len({o['label'] for o in out})==len(out)
 json.dump(out,open('social/reels/schedule.json','w'),indent=1,ensure_ascii=False)
