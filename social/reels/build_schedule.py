@@ -58,14 +58,9 @@ R=[
 ("RL42_Sketch_PartyDress","2027-01-05","From a pencil sketch to the party of the year 🖤","A quick sketch, black velvet and puff sleeves, then all eyes on her. Sew your own party dress.","dress",SHOP,"Shop PDF sewing patterns"),
 ("RL43_Pixar_GrandmaLesson","2027-01-06","Grandma's first sewing lesson ❤️🧸","A torn teddy, an old sewing machine and the sweetest lesson. Who taught you to sew?","toon",None,None),
 ("RL41_Vintage_RedFeatherweight","2027-01-07","This tiny red machine sews a whole apron 🍒","A vintage red portable, mint gingham and a sunny kitchen. Small machine, big joy.","vintage",None,None),
-("TP01_Tip_TestSquare","2027-01-02","Your PDF pattern doesn't fit? Check this first 📏","Print page 1 at 100% / Actual size and measure the test square before you cut. If it's off, turn off \"fit to page\" in your printer settings.","tips",None,None),
-("TP02_Tip_PreWash","2027-01-04","Your new dress shrank after one wash? 😩","Cotton and linen can shrink in the first wash. Wash and dry your fabric the way you'll wash the finished garment, then cut.","tips",None,None),
-("TP03_Tip_ChangeNeedle","2027-01-06","Skipped stitches? It's probably your needle 🪡","A dull needle skips stitches and pulls threads. Fit a new one about every 8 hours of sewing, or at the start of each project.","tips",None,None),
-("TP04_Tip_ClipNotch","2027-01-08","The secret to smooth curved seams ✂️","Inward curves: clip into the seam allowance. Outward curves: cut small notches. Never cut through your stitching.","tips",None,None),
-("TP05_Tip_StayStitch","2027-01-10","Stop your necklines from stretching 🧵","Stay-stitch curved edges right after cutting: one line inside the seam allowance, about 3 mm (1/8 in) from the seam line.","tips",None,None),
-("TP06_Tip_BallpointNeedle","2027-01-12","Holes in your knit fabric? Try this 🪡","A ballpoint needle has a rounded tip that slides between knit fibres. Use it for jersey, rib and other knits.","tips",None,None),
-("TP07_Tip_PressDontIron","2027-01-14","Press, don't iron! Here's why 🔥","Lift the iron and press straight down. Sliding it can stretch your fabric. Press each seam before you cross it with another.","tips",None,None),
-("TP08_Tip_Grainline","2027-01-16","Why does my top twist? 🤔","Lay the grainline arrow parallel to the selvage and measure both ends to the selvage. Same distance means it's on grain.","tips",None,None),
+("TL01_Help_DownloadPattern","2027-01-02","Bought a PDF pattern? Here's how to download it 📥","Etsy → Your account → Purchases → Download files. You get a ZIP file with all the pattern files. Can't unzip it? Use the Download Link to open your patterns in Google Drive. Any trouble, just message us on Etsy 💌","tips",None,None),
+("TL02_Tips_BeforeYouCut","2027-01-05","4 things to do before you cut your fabric ✂️","1. Print the test square at 100% and measure it. 2. Pre-wash cotton and linen. 3. Follow the grainline. 4. Stay-stitch curved edges right after cutting.","tips",None,None),
+("TL03_Tips_NeatSeams","2027-01-08","4 tips for neat, professional seams 🧵","1. Change your needle about every 8 hours of sewing. 2. Use a ballpoint needle for knits. 3. Clip inward curves, notch outward curves. 4. Press, don't iron.","tips",None,None),
 ]
 TH=json.load(open("social/reels/thumb_offsets.json"))
 out=[]
