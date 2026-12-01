@@ -14,6 +14,8 @@ import post_instagram as pi  # noqa: E402  (api(), FB_PAGE_ID, posted.json locat
 
 POSTED = os.path.join(HERE, "..", "instagram", "posted.json")
 LAST = "last_reel_night.txt"  # kept next to posted.json
+LAST_TIP = "last_tip_day.txt"
+TIP_DAYS = (1, 3, 5)  # Tue, Thu, Sat mornings in India = Mon, Wed, Fri evenings in the USA
 
 
 def load(path, default):
@@ -85,12 +87,23 @@ def main():
             print(f"Already posted a reel for the night of {night}. Nothing more to do.")
             return
     day = a.date or night
+    tipgate = a.extra and not a.date
+    if tipgate:
+        # Claude-made reels: their own stream, 3 mornings a week, 4-9 am India time (evening in the USA)
+        now = dt.datetime.now(ZoneInfo("Asia/Kolkata"))
+        day = now.date().isoformat()
+        if now.weekday() not in TIP_DAYS or not (4 <= now.hour < 9):
+            print("Not a tip-reel slot (Tue/Thu/Sat, 4-9 am India time). Nothing posted.")
+            return
+        if pi.last_night(LAST_TIP) == day:
+            print(f"Tip reel already posted on {day}.")
+            return
     posted = load(POSTED, {})
     key = lambda r: f"reel {r['date']} {r['label']}"
     if a.date:
         todo = [r for r in sched if r["date"] == day and key(r) not in posted]
     else:
-        todo = [r for r in sorted(sched, key=lambda r: r["date"]) if r["date"] <= day and key(r) not in posted][:1]
+        todo = [r for r in sorted(sched, key=lambda r: r["date"]) if (tipgate or r["date"] <= day) and key(r) not in posted][:1]
     if not todo:
         print(f"No reel to post for {day}.")
         return
@@ -117,6 +130,8 @@ def main():
                 json.dump(posted, f, indent=1)
     if gated and any(key(r) in posted for r in todo):
         pi.mark_night(LAST, night)
+    if tipgate and any(key(r) in posted for r in todo):
+        pi.mark_night(LAST_TIP, day)
     if failed:
         sys.exit(1)
 

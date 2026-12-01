@@ -58,9 +58,6 @@ R=[
 ("RL42_Sketch_PartyDress","2027-01-05","From a pencil sketch to the party of the year 🖤","A quick sketch, black velvet and puff sleeves, then all eyes on her. Sew your own party dress.","dress",SHOP,"Shop PDF sewing patterns"),
 ("RL43_Pixar_GrandmaLesson","2027-01-06","Grandma's first sewing lesson ❤️🧸","A torn teddy, an old sewing machine and the sweetest lesson. Who taught you to sew?","toon",None,None),
 ("RL41_Vintage_RedFeatherweight","2027-01-07","This tiny red machine sews a whole apron 🍒","A vintage red portable, mint gingham and a sunny kitchen. Small machine, big joy.","vintage",None,None),
-("TL01_Help_DownloadPattern","2027-01-02","Bought a PDF pattern? Here's how to download it 📥","Etsy → Your account → Purchases → Download files. You get a ZIP file with all the pattern files. Can't unzip it? Use the Download Link to open your patterns in Google Drive. Any trouble, just message us on Etsy 💌","tips",None,None),
-("TL02_Tips_BeforeYouCut","2027-01-05","4 things to do before you cut your fabric ✂️","1. Print the test square at 100% and measure it. 2. Pre-wash cotton and linen. 3. Follow the grainline. 4. Stay-stitch curved edges right after cutting.","tips",None,None),
-("TL03_Tips_NeatSeams","2027-01-08","4 tips for neat, professional seams 🧵","1. Change your needle about every 8 hours of sewing. 2. Use a ballpoint needle for knits. 3. Clip inward curves, notch outward curves. 4. Press, don't iron.","tips",None,None),
 ]
 TH=json.load(open("social/reels/thumb_offsets.json"))
 out=[]
