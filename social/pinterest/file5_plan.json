@@ -1,0 +1,382 @@
+{
+ "pins": [
+  {
+   "type": "image",
+   "date": "2026-12-10",
+   "time": "01:00",
+   "sku": "BUN030",
+   "board": "Christmas Party Dress Patterns",
+   "hook": "Christmas Party Dress to Sew"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-10",
+   "time": "03:00",
+   "reel": "TL04",
+   "board": "Sewing Inspiration and Vintage Machines",
+   "title": "How to Print a PDF Sewing Pattern at Home | Sewing for Beginners",
+   "desc": "Printing a PDF sewing pattern at home is easy: check the test square, print at 100% scale (no fit to page), then tape the pages together. Step by step for beginners. PDF sewing patterns in sizes XS\u20135XL by PatternsByRish on Etsy.",
+   "kw": "sewing tips, sewing for beginners, how to sew, pdf sewing pattern, sewing hacks, learn to sew, print pdf pattern",
+   "sku": null
+  },
+  {
+   "type": "image",
+   "date": "2026-12-10",
+   "time": "14:00",
+   "sku": "R122",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Cottagecore Dress to Sew"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-11",
+   "time": "01:00",
+   "sku": "BUN028",
+   "board": "Christmas Party Dress Patterns",
+   "hook": "Christmas Pajamas to Sew"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-11",
+   "time": "03:00",
+   "reel": "RL19",
+   "board": "Winter Sewing Patterns",
+   "title": "Velvet Dress Sewing Inspiration | Winter Sewing Video",
+   "desc": "Velvet season is here. Winter sewing inspiration for cozy holiday dresses and evening wear. PDF sewing patterns in sizes XS\u20135XL, instant download, by PatternsByRish on Etsy.",
+   "kw": "velvet dress, winter sewing, holiday dress, sewing inspiration, pdf sewing pattern, dressmaking",
+   "sku": null
+  },
+  {
+   "type": "image",
+   "date": "2026-12-11",
+   "time": "14:00",
+   "sku": "R126",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Romantic Cottagecore Dress"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-12",
+   "time": "01:00",
+   "sku": "R155",
+   "board": "Winter Sewing Patterns",
+   "hook": "Cozy Winter Dress to Sew"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-12",
+   "time": "03:00",
+   "reel": "BUN033",
+   "board": "Christmas Party Dress Patterns",
+   "title": "Concert Outfit Sewing Pattern | Sequin Crop Top and Circle Skirt",
+   "desc": "Sew your own concert outfit: a fitted sweetheart crop top and a high waist circle skirt that twirls. Sew it in sequin or glitter fabric for concerts, birthdays, Christmas parties and New Year's Eve. PDF sewing pattern, sizes XS\u20135XL, instant download.",
+   "kw": "concert outfit, sequin skirt, circle skirt pattern, crop top pattern, party outfit, new years eve outfit",
+   "sku": "BUN033"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-12",
+   "time": "14:00",
+   "sku": "R108",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Modest Linen Maxi Dress"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-13",
+   "time": "01:00",
+   "sku": "R178",
+   "board": "Christmas Party Dress Patterns",
+   "hook": "Vintage Holiday Dress Idea"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-13",
+   "time": "03:00",
+   "reel": "TL02",
+   "board": "Sewing Inspiration and Vintage Machines",
+   "title": "4 Things to Do Before You Cut Your Fabric | Sewing Tips for Beginners",
+   "desc": "Before you cut: prewash your fabric, press it, check the grainline and pin the pattern pieces the right way. Four simple steps that make every sewing project fit better. PDF sewing patterns by PatternsByRish on Etsy.",
+   "kw": "sewing tips, sewing for beginners, how to sew, pdf sewing pattern, sewing hacks, learn to sew, cutting fabric",
+   "sku": null
+  },
+  {
+   "type": "image",
+   "date": "2026-12-13",
+   "time": "14:00",
+   "sku": "R128",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Easy Linen Dress to Sew"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-14",
+   "time": "01:00",
+   "sku": "R182",
+   "board": "Winter Sewing Patterns",
+   "hook": "Winter Maxi Dress Sewing Project"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-14",
+   "time": "03:00",
+   "reel": "RL10",
+   "board": "Winter Sewing Patterns",
+   "title": "Wrap Dress Sewing Pattern | Christmas Dress Sewing Video",
+   "desc": "Your Christmas dress, made by you: a long sleeve wrap dress with a surplice V neck and a fit and flare skirt. PDF sewing pattern, sizes XS\u20135XL, instant download.",
+   "kw": "wrap dress pattern, christmas dress, long sleeve dress, holiday dress, pdf sewing pattern, winter dress",
+   "sku": "R273"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-14",
+   "time": "14:00",
+   "sku": "R100",
+   "board": "Skirt and Pants Sewing Patterns",
+   "hook": "Linen Jumpsuit to Sew"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-15",
+   "time": "01:00",
+   "sku": "R064",
+   "board": "Mens Sewing Patterns",
+   "hook": "Handmade Gift for Him"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-15",
+   "time": "03:00",
+   "reel": "RL14",
+   "board": "Christmas Party Dress Patterns",
+   "title": "Girls Christmas Dress Sewing Pattern | Peter Pan Collar Dress Video",
+   "desc": "She waited all year for this Christmas dress. A girls Peter Pan collar dress with puff sleeves, perfect for Christmas photos. PDF sewing pattern, instant download.",
+   "kw": "girls christmas dress, kids sewing pattern, peter pan collar, holiday dress, girls dress pattern, pdf sewing pattern",
+   "sku": "R300"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-15",
+   "time": "14:00",
+   "sku": "R125",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Linen Sundress Sewing Project"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-16",
+   "time": "01:00",
+   "sku": "R058",
+   "board": "Winter Sewing Patterns",
+   "hook": "Winter Knit Dress to Sew"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-16",
+   "time": "03:00",
+   "reel": "TL05",
+   "board": "Sewing Inspiration and Vintage Machines",
+   "title": "How to Take Body Measurements for a Sewing Pattern | Sewing Tips",
+   "desc": "Measure bust, waist and hips the right way, then pick your size from the size chart. A quick guide for sewing beginners. PDF sewing patterns in sizes XS\u20135XL by PatternsByRish.",
+   "kw": "sewing tips, sewing for beginners, how to sew, pdf sewing pattern, sewing hacks, learn to sew, body measurements",
+   "sku": null
+  },
+  {
+   "type": "image",
+   "date": "2026-12-16",
+   "time": "14:00",
+   "sku": "R175",
+   "board": "Plus Size Sewing Patterns",
+   "hook": "Plus Size Cottagecore Dress"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-17",
+   "time": "01:00",
+   "sku": "R147",
+   "board": "Christmas Party Dress Patterns",
+   "hook": "Holiday Party Outfit Idea"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-17",
+   "time": "03:00",
+   "reel": "RL23",
+   "board": "Christmas Party Dress Patterns",
+   "title": "Matching Christmas Family Outfits to Sew | Holiday Sewing Video",
+   "desc": "Matching Christmas outfits, all handmade: dresses for her, a shirt and trousers for him and a girls dress, all in one pattern bundle. Perfect for family Christmas photos. PDF sewing patterns, instant download.",
+   "kw": "matching christmas outfits, family christmas photo, christmas dress, holiday sewing, pattern bundle, pdf sewing pattern",
+   "sku": "BUN029"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "sku": "R099",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Minimalist Linen Top to Sew"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-18",
+   "time": "01:00",
+   "sku": "R089",
+   "board": "Winter Sewing Patterns",
+   "hook": "Elegant Winter Dress to Sew"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-18",
+   "time": "03:00",
+   "reel": "RL25",
+   "board": "Winter Sewing Patterns",
+   "title": "Wedding Dress Sewing Inspiration | Bridal Gown Detail Video",
+   "desc": "Every pearl sewn by hand. Bridal sewing inspiration for a long sleeve winter wedding dress with a sweetheart neckline. PDF sewing pattern, sizes XS\u20135XL, instant download.",
+   "kw": "wedding dress pattern, bridal gown, winter wedding, sewing inspiration, long sleeve wedding dress, pdf sewing pattern",
+   "sku": "R269"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "sku": "R120",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Pinafore Style Dress to Sew"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-19",
+   "time": "01:00",
+   "sku": "R170",
+   "board": "Christmas Party Dress Patterns",
+   "hook": "New Year's Eve Dress Idea"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-19",
+   "time": "03:00",
+   "reel": "TL03",
+   "board": "Sewing Inspiration and Vintage Machines",
+   "title": "4 Tips for Neat Professional Seams | Sewing Tips",
+   "desc": "Press every seam, finish raw edges, keep an even seam allowance and test on a scrap first. Four tips for neat, professional seams. PDF sewing patterns by PatternsByRish on Etsy.",
+   "kw": "sewing tips, sewing for beginners, how to sew, pdf sewing pattern, sewing hacks, learn to sew, sewing seams",
+   "sku": null
+  },
+  {
+   "type": "image",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "sku": "R174",
+   "board": "Plus Size Sewing Patterns",
+   "hook": "Plus Size Maxi Dress to Sew"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-20",
+   "time": "01:00",
+   "sku": "R160",
+   "board": "Christmas Party Dress Patterns",
+   "hook": "New Year's Eve Outfit to Sew"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-20",
+   "time": "03:00",
+   "reel": "RL30",
+   "board": "Christmas Party Dress Patterns",
+   "title": "New Year's Eve Outfit Idea to Sew | Sequin Party Dress Video",
+   "desc": "New Year's Eve outfit idea: sew your own sparkly party look. PDF sewing patterns in sizes XS\u20135XL, instant download, by PatternsByRish on Etsy.",
+   "kw": "new years eve outfit, sequin dress, party dress, nye outfit, sewing inspiration, pdf sewing pattern",
+   "sku": "R154"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-20",
+   "time": "14:00",
+   "sku": "R095",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Simple Linen Dress Pattern"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-21",
+   "time": "01:00",
+   "sku": "R181",
+   "board": "Christmas Party Dress Patterns",
+   "hook": "Party Dress Sewing Idea"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-21",
+   "time": "03:00",
+   "reel": "RL28",
+   "board": "Sewing Inspiration and Vintage Machines",
+   "title": "Handmade Christmas Gift Idea | Sewing Video",
+   "desc": "The best gift is the one you made. Handmade Christmas gift inspiration for sewists. PDF sewing patterns, instant download, by PatternsByRish on Etsy.",
+   "kw": "handmade gift, christmas gift, diy gift, sewing inspiration, sewing project, pdf sewing pattern",
+   "sku": null
+  },
+  {
+   "type": "image",
+   "date": "2026-12-21",
+   "time": "14:00",
+   "sku": "R124",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Cottagecore Maxi Dress Idea"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-22",
+   "time": "01:00",
+   "sku": "R254",
+   "board": "Christmas Party Dress Patterns",
+   "hook": "Valentine's Day Dress to Sew"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-22",
+   "time": "03:00",
+   "reel": "TL06",
+   "board": "Sewing Inspiration and Vintage Machines",
+   "title": "6 Sewing Tools Every Beginner Needs | Sewing for Beginners",
+   "desc": "Fabric scissors, pins, a measuring tape, a seam ripper, chalk and an iron: the six tools every beginner sewist needs. PDF sewing patterns by PatternsByRish on Etsy.",
+   "kw": "sewing tips, sewing for beginners, how to sew, pdf sewing pattern, sewing hacks, learn to sew, sewing tools",
+   "sku": null
+  },
+  {
+   "type": "image",
+   "date": "2026-12-22",
+   "time": "14:00",
+   "sku": "R115",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Button Front Linen Dress"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-23",
+   "time": "01:00",
+   "sku": "R154",
+   "board": "Christmas Party Dress Patterns",
+   "hook": "New Year's Eve Party Dress"
+  },
+  {
+   "type": "video",
+   "date": "2026-12-23",
+   "time": "03:00",
+   "reel": "RL12",
+   "board": "Sewing Inspiration and Vintage Machines",
+   "title": "Christmas Eve Sewing on a Vintage Hand Crank Machine | Sewing Video",
+   "desc": "Christmas Eve sewing on an antique hand crank sewing machine. Cozy vintage sewing inspiration. PDF sewing patterns in sizes XS\u20135XL by PatternsByRish on Etsy.",
+   "kw": "vintage sewing machine, christmas sewing, sewing asmr, antique sewing machine, sewing inspiration, pdf sewing pattern",
+   "sku": null
+  },
+  {
+   "type": "image",
+   "date": "2026-12-23",
+   "time": "14:00",
+   "sku": "R187",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Ren Faire Outfit to Sew"
+  }
+ ]
+}
