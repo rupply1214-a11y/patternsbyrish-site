@@ -95,6 +95,31 @@ def publish(post):
     return m["id"], image_url
 
 
+# ---- posting window -------------------------------------------------------
+# GitHub starts scheduled runs late (often 4-8 hours) and sometimes skips one.
+# So the workflow tries several times a night, and this gate makes sure exactly
+# one post goes out per "posting night": 6 pm to 9 am India time
+# (= morning to late evening in the USA, where most buyers are).
+def posting_night(now=None):
+    """Return (night, open): night is the India date the evening started on."""
+    now = now or dt.datetime.now(ZoneInfo("Asia/Kolkata"))
+    shifted = now - dt.timedelta(hours=9)       # 6 pm..9 am  ->  9..23 h on the same date
+    return shifted.date().isoformat(), shifted.hour >= 9
+
+
+def last_night(name):
+    try:
+        with open(os.path.join(HERE, name), encoding="utf-8") as f:
+            return f.read().strip()
+    except FileNotFoundError:
+        return ""
+
+
+def mark_night(name, night):
+    with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
+        f.write(night + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default="", help="YYYY-MM-DD to post instead of today")
@@ -106,7 +131,15 @@ def main():
     if a.check:
         check()
         return
-    day = a.date or dt.datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    night, is_open = posting_night()
+    if not a.date:
+        if not is_open:
+            print("Outside the posting window (6 pm - 9 am India time). Nothing posted.")
+            return
+        if last_night("last_photo_night.txt") == night:
+            print(f"Already posted for the night of {night}. Nothing more to do.")
+            return
+    day = a.date or night
     if not a.date and day < START_DATE:
         print(f"Paused until {START_DATE}. Nothing posted today ({day}).")
         return
@@ -144,6 +177,8 @@ def main():
                 print(f"Facebook not posted for {key}: {e}")
     with open(os.path.join(HERE, "posted.json"), "w", encoding="utf-8") as f:
         json.dump(posted, f, indent=1)
+    if not a.date and not a.dry_run and any(f"{p['date']} {p['sku']}" in posted for p in todo):
+        mark_night("last_photo_night.txt", night)
     if failed:
         sys.exit(1)
 

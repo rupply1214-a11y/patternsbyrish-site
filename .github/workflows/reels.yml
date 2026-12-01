@@ -2,7 +2,7 @@ name: Post Reels to Instagram and Facebook
 
 on:
   schedule:
-    - cron: "23 16 * * *"  # every day ~10 pm India time (off the busy :00 minute so GitHub starts it on time)
+    - cron: "23 16,19,22,1 * * *"  # tries 10 pm, 1 am, 4 am, 7 am India time; the script posts one reel per night (6 pm - 9 am)
   workflow_dispatch:
     inputs:
       mode:
@@ -50,10 +50,10 @@ jobs:
       - name: Remember what was posted
         if: always()
         run: |
-          if [ -n "$(git status --porcelain social/instagram/posted.json)" ]; then
+          if [ -n "$(git status --porcelain social/instagram/posted.json social/instagram/last_reel_night.txt)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add social/instagram/posted.json
+            git add social/instagram/posted.json social/instagram/last_reel_night.txt
             git commit -m "Reels: remember posted [skip ci]"
             for i in 1 2 3 4 5; do
               git pull --rebase -X theirs -q && git push && exit 0

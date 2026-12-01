@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "instagram"))
 import post_instagram as pi  # noqa: E402  (api(), FB_PAGE_ID, posted.json location)
 
 POSTED = os.path.join(HERE, "..", "instagram", "posted.json")
+LAST = "last_reel_night.txt"  # kept next to posted.json
 
 
 def load(path, default):
@@ -74,11 +75,16 @@ def main():
             print(f"{r['label']}: {h.status_code} {h.headers.get('content-type')} {h.headers.get('content-length')} bytes")
         pi.check()
         return
-    now = dt.datetime.now(ZoneInfo("Asia/Kolkata"))
-    d0 = now.date()
-    if not a.date and not a.extra and now.hour < 12:
-        d0 -= dt.timedelta(days=1)  # a late-running evening job still belongs to last evening
-    day = a.date or d0.isoformat()
+    night, is_open = pi.posting_night()
+    gated = not a.date and not a.extra
+    if gated:
+        if not is_open:
+            print("Outside the posting window (6 pm - 9 am India time). Nothing posted.")
+            return
+        if pi.last_night(LAST) == night:
+            print(f"Already posted a reel for the night of {night}. Nothing more to do.")
+            return
+    day = a.date or night
     posted = load(POSTED, {})
     key = lambda r: f"reel {r['date']} {r['label']}"
     if a.date:
@@ -109,6 +115,8 @@ def main():
                 print(f"Facebook not posted for {k}: {e}")
             with open(POSTED, "w", encoding="utf-8") as f:
                 json.dump(posted, f, indent=1)
+    if gated and any(key(r) in posted for r in todo):
+        pi.mark_night(LAST, night)
     if failed:
         sys.exit(1)
 
