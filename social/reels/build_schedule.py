@@ -58,6 +58,16 @@ R=[
 ("RL42_Sketch_PartyDress","2027-01-05","From a pencil sketch to the party of the year 🖤","A quick sketch, black velvet and puff sleeves, then all eyes on her. Sew your own party dress.","dress",SHOP,"Shop PDF sewing patterns"),
 ("RL43_Pixar_GrandmaLesson","2027-01-06","Grandma's first sewing lesson ❤️🧸","A torn teddy, an old sewing machine and the sweetest lesson. Who taught you to sew?","toon",None,None),
 ("RL41_Vintage_RedFeatherweight","2027-01-07","This tiny red machine sews a whole apron 🍒","A vintage red portable, mint gingham and a sunny kitchen. Small machine, big joy.","vintage",None,None),
+("RL52_Vintage_TwoGenerations","2027-01-08","Grandma's machine, my first quilt 🤍","Her hands, my hands, the same old machine. Some things are meant to be passed on.","vintage",None,None),
+("RL46_Atelier_RedCoat","2027-01-10","A red wool coat, made from scratch ❤️❄️","Chalk, shears, a long seam and the first walk in the snow. Sew your own winter coat this year.","dress",SHOP,"Shop PDF sewing patterns"),
+("RL44_BW_ButtonAtelier","2027-01-11","The tiny details that make a coat look expensive 🖤","Thread, needle, one button at a time. Old-school tailoring in black and white.","asmr",None,None),
+("RL47_Mini_SpoolTrain","2027-01-12","Special delivery for the sewing table 🚂🎁","The tiniest crew in the sewing room brings a roll of Christmas fabric right to the needle.","mini",None,None),
+("RL48_Vintage_Barn_Treadle","2027-01-13","Patchwork on a 100-year-old treadle machine 🧵","Wool sweater, scraps of floral and plaid, and the steady creak of the treadle.","vintage",None,None),
+("RL53_Atelier_LinenSummer","2027-01-14","Dreaming of summer already ☀️🤍","Ivory linen, a fitted bodice and a flared skirt on the dress form. Which summer dress are you sewing first?","dress",SHOP,"Shop PDF sewing patterns"),
+("RL45_Epic_NeedleMountain","2027-01-15","They climbed the mountain for this… 🏔️🪡","At the top, a giant needle waiting to be threaded. Would you make the climb?","toon",None,None),
+("RL51_BW_SuitFitting","2027-01-16","A perfect fit is made by hand 🖤","Pins, chalk and a tailor's eye. This is how a suit really fits.","asmr",None,None),
+("RL50_Cartoon_TailorCat","2027-01-17","Who knitted this scarf? The cat did 🐈🧣","A red scarf on a vintage machine and one very proud tailor cat.","toon",None,None),
+("RL49_Morph_SilkwormToGown","2027-01-18","From a tiny silkworm to a silk gown 🤍","Silk thread, fabric, pattern pieces and a gown on the dress form. Every garment has a story.","journey",None,None),
 ]
 TH=json.load(open("social/reels/thumb_offsets.json"))
 out=[]
