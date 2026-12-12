@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PatternsByRish Catalog</title>
+<meta name="description" content="PDF sewing patterns by PatternsByRish. Swipe the catalog and buy on Etsy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#2b1131;--plum2:#4c1d4f;--rose:#e0447f;--cream:#f7f0e8;--ink:#241820;--gold:#d9b26f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--plum);color:#fff;font-family:Poppins,system-ui,sans-serif;overflow:hidden}
+.app{position:relative;max-width:480px;height:100%;margin:0 auto;background:var(--plum);overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.5)}
+header{position:absolute;inset:0 0 auto 0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(rgba(25,8,28,.85),rgba(25,8,28,0))}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand b{font-family:Lora,serif;font-weight:600;font-size:19px;letter-spacing:.3px}
+.brand b i{color:var(--rose);font-style:italic}
+.count{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:7px;overflow-x:auto;margin-top:10px;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:500 13px Poppins,sans-serif;padding:7px 14px;border-radius:20px;cursor:pointer;transition:.25s}
+.chip.on{background:var(--rose);border-color:var(--rose);box-shadow:0 4px 16px rgba(224,68,127,.45)}
+.progress{position:absolute;left:14px;right:14px;top:calc(4px + env(safe-area-inset-top));height:3px;border-radius:3px;background:rgba(255,255,255,.18);z-index:21;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--rose);transition:width .3s}
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.card{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.1)}
+.shot{position:absolute;left:50%;top:46%;width:min(92%,440px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.92);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.0)}
+.card.live .shot{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.card.live .shot img{animation:kb 7s ease-out forwards}
+@keyframes kb{to{transform:scale(1.08)}}
+.info{position:relative;z-index:2;padding:0 20px calc(28px + env(safe-area-inset-bottom));background:linear-gradient(rgba(25,8,28,0),rgba(25,8,28,.92) 45%)}
+.tag{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;opacity:0;transform:translateY(14px);transition:.5s .15s}
+.info h2{font-family:Lora,serif;font-weight:600;font-size:26px;line-height:1.15;margin-bottom:6px;opacity:0;transform:translateY(22px);transition:.6s .25s;text-wrap:balance}
+.sub{font-size:13px;opacity:0;transform:translateY(16px);transition:.6s .35s;color:rgba(255,255,255,.8)}
+.card.live .tag,.card.live .info h2{opacity:1;transform:none}
+.card.live .sub{opacity:.85;transform:none}
+.buy{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;height:56px;border-radius:30px;background:var(--rose);color:#fff;text-decoration:none;font:600 17px Poppins,sans-serif;letter-spacing:.3px;opacity:0;transform:translateY(20px) scale(.96);transition:.6s .45s;position:relative;overflow:hidden}
+.card.live .buy{opacity:1;transform:none;animation:glow 2.2s 1.2s infinite}
+.buy:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.card.live .buy:after{animation:shine 2.6s 1.4s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(224,68,127,.55)}50%{box-shadow:0 0 0 12px rgba(224,68,127,0)}}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.buy svg{width:20px;height:20px}
+/* intro */
+.intro{justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,var(--plum2),var(--plum) 70%)}
+.intro .stamp{width:190px;height:190px;border-radius:50%;border:2px solid rgba(255,255,255,.85);outline:2px dotted rgba(255,255,255,.6);outline-offset:9px;display:grid;place-items:center;margin-bottom:34px;animation:spin-in 1.2s cubic-bezier(.2,.8,.2,1)}
+@keyframes spin-in{from{transform:rotate(-120deg) scale(.6);opacity:0}}
+.intro .stamp svg{width:84px;height:84px}
+.intro h1{font-family:Lora,serif;font-weight:600;font-size:36px;line-height:1.1;animation:up .9s .3s both}
+.intro h1 i{color:var(--rose)}
+.intro p{margin-top:12px;font-size:15px;color:rgba(255,255,255,.8);animation:up .9s .5s both;padding:0 30px}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.swipe{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom));left:0;right:0;font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+.swipe span{display:block;font-size:26px;animation:bob 1.4s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.end h1{font-size:30px}
+.end .buy{opacity:1;transform:none;margin:22px 30px 0;animation:glow 2.2s infinite}
+.hint{position:absolute;right:14px;bottom:calc(120px + env(safe-area-inset-bottom));z-index:5;font-size:22px;opacity:.6;animation:bob 1.4s infinite;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="progress"><i id="bar"></i></div>
+  <header>
+    <div class="brand"><b>Patterns by <i>Rish</i></b><span class="count" id="count"></span></div>
+    <div class="chips" id="chips"></div>
+  </header>
+  <main class="feed" id="feed"></main>
+</div>
+<script>
+const CATS=['All','Dresses','Tops','Bottoms','Bundles','Kids','Men'];
+const ETSY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>';
+const NEEDLE='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M22 80 72 30"/><circle cx="78" cy="24" r="7"/><path d="M75 30c-20 0-45 10-48 28s20 18 30 8"/></svg>';
+let DATA=[],cat='All';
+const feed=document.getElementById('feed'),chips=document.getElementById('chips');
+CATS.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='All'?' on':'');b.textContent=c;b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.classList.toggle('on',x===b));render();};chips.appendChild(b)});
+function esc(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+let io;
+function render(){
+  const list=cat==='All'?DATA:DATA.filter(d=>d.cat===cat);
+  let h=`<section class="card intro live"><div class="stamp">${NEEDLE}</div><h1>The Pattern<br><i>Catalog</i></h1><p>${list.length} PDF sewing patterns · sizes XS to 5XL · instant download</p><div class="swipe"><span>&#8963;</span>Swipe up</div></section>`;
+  list.forEach((d,i)=>{const link=d.link||d.url;
+    h+=`<section class="card" data-i="${i+1}"><div class="bg" data-bg="${esc(d.img)}"></div><div class="shot"><img alt="${esc(d.name)} sewing pattern" data-src="${esc(d.img)}"></div>
+    <div class="info"><span class="tag">${esc(d.cat)}</span><h2>${esc(d.name)}</h2><div class="sub">PDF sewing pattern · printable A0, A4 &amp; US Letter</div>
+    <a class="buy" href="${esc(link)}" target="_blank" rel="noopener">${ETSY}Buy on Etsy</a></div></section>`});
+  h+=`<section class="card intro end"><div class="stamp">${NEEDLE}</div><h1>See the full shop</h1><p>New patterns every week. Follow us on Etsy so you never miss one.</p><a class="buy" href="https://patternsbyrish.etsy.com" target="_blank" rel="noopener">${ETSY}Visit PatternsByRish on Etsy</a></section>`;
+  feed.innerHTML=h;feed.scrollTop=0;observe(list.length);
+}
+function load(card){card.querySelectorAll('[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});card.querySelectorAll('[data-bg]').forEach(b=>{b.style.backgroundImage=`url("${b.dataset.bg}")`;b.removeAttribute('data-bg')})}
+function observe(n){
+  if(io)io.disconnect();
+  const cards=[...feed.querySelectorAll('.card')];
+  io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){
+    const c=e.target;c.classList.add('live');load(c);const k=cards.indexOf(c);[1,2].forEach(o=>cards[k+o]&&load(cards[k+o]));
+    const i=+c.dataset.i||0;document.getElementById('count').textContent=i?`${i} / ${n}`:`${n} patterns`;document.getElementById('bar').style.width=(i/n*100)+'%';
+  }else if(!e.isIntersecting){e.target.classList.remove('live')}})},{root:feed,threshold:[0,.6]});
+  cards.forEach(c=>io.observe(c));cards.slice(0,3).forEach(load);
+}
+fetch('catalog.json').then(r=>r.json()).then(d=>{DATA=d;render()});
+</script>
+</body>
+</html>
