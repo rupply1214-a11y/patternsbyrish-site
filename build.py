@@ -49,6 +49,9 @@ SHOP = CONTENT.get("shop") or {}
 # test mode: the buy buttons are built but stay hidden until someone opens the site once with ?shoptest=1
 SHOP_TEST = not SHOP.get("sell_on_site") and bool(SHOP.get("test_mode"))
 SELL = bool(SHOP.get("sell_on_site") or SHOP_TEST) and bool((CFG.get("paypal") or {}).get("client_id"))
+if CFG.get("etsy_only"):  # hard lock: website shows only "Buy on Etsy"; no cart, no PayPal, no ?shoptest
+    SHOP_TEST = False
+    SELL = False
 DISCOUNT = max(0, min(90, float(SHOP.get("discount_pct") or 0)))
 
 SITE_URL = (os.environ.get("SITE_URL") or CFG.get("site_url") or "").rstrip("/")
@@ -630,7 +633,8 @@ def main():
     render("runway/", "runway.html", looks=runway, total=len(products))
     render("login/", "login.html")
     render("sewing-room/", "sewing_room.html")
-    render("cart/", "cart.html")
+    if SELL:
+        render("cart/", "cart.html")
     render("journal/", "journal.html")
     for b in posts:
         render(f"journal/{b['slug']}/", "journal_post.html", b=b, more=[x for x in posts if x is not b][:3])
