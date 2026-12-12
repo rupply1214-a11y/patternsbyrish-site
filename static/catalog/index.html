@@ -17,6 +17,15 @@ header{position:absolute;inset:0 0 auto 0;z-index:20;padding:calc(10px + env(saf
 .brand b{font-family:Lora,serif;font-weight:600;font-size:19px;letter-spacing:.3px}
 .brand b i{color:var(--rose);font-style:italic}
 .count{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+.right{display:flex;align-items:center;gap:10px}
+.sbtn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer}
+.sbtn svg{width:18px;height:18px}
+.sbox{display:flex;align-items:center;gap:8px;margin-top:10px;background:#fff;border-radius:24px;padding:0 6px 0 14px;height:44px;max-height:0;opacity:0;overflow:hidden;transition:.3s}
+.sbox.open{max-height:44px;opacity:1}
+.sbox input{flex:1;border:0;outline:0;font:500 15px Poppins,sans-serif;color:var(--ink);background:transparent;min-width:0}
+.sbox button{border:0;background:var(--plum);color:#fff;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
+.empty{justify-content:center;align-items:center;text-align:center;padding:0 30px}
+.empty h1{font-family:Lora,serif;font-size:26px;margin-bottom:10px}
 .chips{display:flex;gap:7px;overflow-x:auto;margin-top:10px;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:500 13px Poppins,sans-serif;padding:7px 14px;border-radius:20px;cursor:pointer;transition:.25s}
@@ -49,7 +58,7 @@ header{position:absolute;inset:0 0 auto 0;z-index:20;padding:calc(10px + env(saf
 .intro{justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,var(--plum2),var(--plum) 70%)}
 .intro .stamp{width:190px;height:190px;border-radius:50%;border:2px solid rgba(255,255,255,.85);outline:2px dotted rgba(255,255,255,.6);outline-offset:9px;display:grid;place-items:center;margin-bottom:34px;animation:spin-in 1.2s cubic-bezier(.2,.8,.2,1)}
 @keyframes spin-in{from{transform:rotate(-120deg) scale(.6);opacity:0}}
-.intro .stamp svg{width:84px;height:84px}
+.intro .stamp img{width:150px;height:auto;margin-top:6px}
 .intro h1{font-family:Lora,serif;font-weight:600;font-size:36px;line-height:1.1;animation:up .9s .3s both}
 .intro h1 i{color:var(--rose)}
 .intro p{margin-top:12px;font-size:15px;color:rgba(255,255,255,.8);animation:up .9s .5s both;padding:0 30px}
@@ -66,7 +75,8 @@ header{position:absolute;inset:0 0 auto 0;z-index:20;padding:calc(10px + env(saf
 <div class="app">
   <div class="progress"><i id="bar"></i></div>
   <header>
-    <div class="brand"><b>Patterns by <i>Rish</i></b><span class="count" id="count"></span></div>
+    <div class="brand"><b>Patterns by <i>Rish</i></b><div class="right"><span class="count" id="count"></span><button class="sbtn" id="sbtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div></div>
+    <div class="sbox" id="sbox"><input id="q" type="text" enterkeyhint="search" placeholder="Search: maxi dress, linen, plus size…" autocomplete="off"><button id="qx" aria-label="Clear">&times;</button></div>
     <div class="chips" id="chips"></div>
   </header>
   <main class="feed" id="feed"></main>
@@ -75,19 +85,21 @@ header{position:absolute;inset:0 0 auto 0;z-index:20;padding:calc(10px + env(saf
 const CATS=['All','Dresses','Tops','Bottoms','Bundles','Kids','Men'];
 const ETSY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>';
 const NEEDLE='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M22 80 72 30"/><circle cx="78" cy="24" r="7"/><path d="M75 30c-20 0-45 10-48 28s20 18 30 8"/></svg>';
-let DATA=[],cat='All';
+let DATA=[],cat='All',q='';
 const feed=document.getElementById('feed'),chips=document.getElementById('chips');
 CATS.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='All'?' on':'');b.textContent=c;b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.classList.toggle('on',x===b));render();};chips.appendChild(b)});
 function esc(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 let io;
 function render(){
-  const list=cat==='All'?DATA:DATA.filter(d=>d.cat===cat);
-  let h=`<section class="card intro live"><div class="stamp">${NEEDLE}</div><h1>The Pattern<br><i>Catalog</i></h1><p>${list.length} PDF sewing patterns · sizes XS to 5XL · instant download</p><div class="swipe"><span>&#8963;</span>Swipe up</div></section>`;
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const list=DATA.filter(d=>(cat==='All'||d.cat===cat)&&words.every(w=>(d.name+' '+d.cat+' '+d.sku+' '+(d.k||'')).toLowerCase().includes(w)));
+  if(!list.length){feed.innerHTML=`<section class="card empty live"><h1>No patterns found</h1><p>Try another word, like dress, top, linen or kids.</p></section>`;document.getElementById('count').textContent='0 patterns';document.getElementById('bar').style.width='0';return;}
+  let h=`<section class="card intro live"><div class="stamp"><img src="logo.svg" alt="Patterns by Rish"></div>${q?`<h1>Results for<br><i>${esc(q)}</i></h1>`:`<h1>The Pattern<br><i>Catalog</i></h1>`}<p>${list.length} PDF sewing patterns · sizes XS to 5XL · instant download</p><div class="swipe"><span>&#8963;</span>Swipe up</div></section>`;
   list.forEach((d,i)=>{const link=d.link||d.url;
     h+=`<section class="card" data-i="${i+1}"><div class="bg" data-bg="${esc(d.img)}"></div><div class="shot"><img alt="${esc(d.name)} sewing pattern" data-src="${esc(d.img)}"></div>
     <div class="info"><span class="tag">${esc(d.cat)}</span><h2>${esc(d.name)}</h2><div class="sub">PDF sewing pattern · printable A0, A4 &amp; US Letter</div>
     <a class="buy" href="${esc(link)}" target="_blank" rel="noopener">${ETSY}Buy on Etsy</a></div></section>`});
-  h+=`<section class="card intro end"><div class="stamp">${NEEDLE}</div><h1>See the full shop</h1><p>New patterns every week. Follow us on Etsy so you never miss one.</p><a class="buy" href="https://patternsbyrish.etsy.com" target="_blank" rel="noopener">${ETSY}Visit PatternsByRish on Etsy</a></section>`;
+  h+=`<section class="card intro end"><div class="stamp"><img src="logo.svg" alt="Patterns by Rish"></div><h1>See the full shop</h1><p>New patterns every week. Follow us on Etsy so you never miss one.</p><a class="buy" href="https://patternsbyrish.etsy.com" target="_blank" rel="noopener">${ETSY}Visit PatternsByRish on Etsy</a></section>`;
   feed.innerHTML=h;feed.scrollTop=0;observe(list.length);
 }
 function load(card){card.querySelectorAll('[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});card.querySelectorAll('[data-bg]').forEach(b=>{b.style.backgroundImage=`url("${b.dataset.bg}")`;b.removeAttribute('data-bg')})}
@@ -100,6 +112,11 @@ function observe(n){
   }else if(!e.isIntersecting){e.target.classList.remove('live')}})},{root:feed,threshold:[0,.6]});
   cards.forEach(c=>io.observe(c));cards.slice(0,3).forEach(load);
 }
+const sbox=document.getElementById('sbox'),qi=document.getElementById('q');let tq;
+document.getElementById('sbtn').onclick=()=>{sbox.classList.toggle('open');if(sbox.classList.contains('open'))setTimeout(()=>qi.focus(),200)};
+qi.oninput=()=>{clearTimeout(tq);tq=setTimeout(()=>{q=qi.value.trim();render()},300)};
+qi.onkeydown=e=>{if(e.key==='Enter'){qi.blur();q=qi.value.trim();render();setTimeout(()=>feed.scrollTo({top:feed.clientHeight,behavior:'smooth'}),150)}};
+document.getElementById('qx').onclick=()=>{qi.value='';q='';render();sbox.classList.remove('open')};
 fetch('catalog.json').then(r=>r.json()).then(d=>{DATA=d;render()});
 </script>
 </body>
