@@ -13,10 +13,13 @@
     <p>We run a private tool, "PatternsByRish Uploader", that uses the YouTube Data API to upload our own short sewing videos to our own YouTube channel. It uses only the permission to upload videos to that channel. It does not read, store or share any other user's YouTube data, and it is not offered to other people.</p>
     <p>The access token for our channel is kept as an encrypted secret in our private GitHub account and is used only to upload our videos. We can remove this access at any time from <a href="https://myaccount.google.com/permissions" rel="noopener">Google account permissions</a>.</p>
     <p>Our use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including its Limited Use requirements. Use of YouTube is also subject to the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
+    <h2>What YouTube data we store, and how it is deleted</h2>
+    <p>The uploader stores only two things: the access token for our own channel (as an encrypted GitHub secret) and a list of the video IDs it has uploaded, so it does not upload the same video twice. It does not store any data about viewers, subscribers or other channels.</p>
+    <p>Access can be revoked at any time on the <a href="https://security.google.com/settings/security/permissions" rel="noopener">Google security settings page</a>. When access is revoked, or on request, we delete the stored token and the uploaded-video list within 7 days. Videos already published stay on YouTube until they are deleted in YouTube Studio.</p>
     <h2>Instagram, Facebook and Pinterest</h2>
     <p>The same tools publish our own posts to our own Instagram, Facebook and Pinterest accounts. They do not collect data about people who view those posts.</p>
     <h2>Contact</h2>
-    <p>Questions about this policy: message us through our <a href="https://www.etsy.com/shop/PatternsByRish" rel="noopener">Etsy shop</a>.</p>
+    <p>Questions about this policy or deletion requests: email patternsbyrish@gmail.com or message us through our <a href="https://www.etsy.com/shop/PatternsByRish" rel="noopener">Etsy shop</a>.</p>
   </div>
 </section>
 {% endblock %}

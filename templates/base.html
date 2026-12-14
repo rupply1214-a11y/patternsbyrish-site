@@ -177,10 +177,13 @@
         <li><a href="{{ u('studio/') }}">Our studio</a></li>
         <li><a href="{{ u('about/') }}">About us</a></li>
         <li><a href="{{ shop.url or 'https://www.etsy.com/shop/' ~ cfg.etsy_shop_name }}" rel="noopener">Our Etsy shop</a></li>
+        <li><a href="https://www.youtube.com/channel/UCseAEGXqeisqKQvCz_4wH3A" rel="noopener">Our YouTube channel</a></li>
+        <li><a href="{{ u('privacy/') }}">Privacy policy</a></li>
+        <li><a href="{{ u('terms/') }}">Terms of service</a></li>
       </ul>
     </div>
   </div>
-  <p class="wrap fine">© {{ year }} Patterns by Rish. Prices are in US dollars. The term "Etsy" is a trademark of Etsy, Inc. This site uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p>
+  <p class="wrap fine">© {{ year }} Patterns by Rish. Prices are in US dollars. The term "Etsy" is a trademark of Etsy, Inc. This site uses the Etsy API but is not endorsed or certified by Etsy, Inc. Our YouTube Shorts are published with YouTube API Services; see our <a href="{{ u('privacy/') }}">Privacy policy</a>, <a href="{{ u('terms/') }}">Terms</a>, the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
 </footer>
 {% if pbr.test %}<style>html:not(.shoptest) .buy-site, html:not(.shoptest) .cart-btn, html:not(.shoptest) .buy-test-hide { display: none !important; } html.shoptest .buy-etsy-only { display: none !important; }</style>
 <script>try { if (/[?&]shoptest=1/.test(location.search)) localStorage.setItem("pbr_shoptest", "1"); if (/[?&]shoptest=0/.test(location.search)) localStorage.removeItem("pbr_shoptest"); if (localStorage.getItem("pbr_shoptest")) document.documentElement.classList.add("shoptest"); } catch (e) {}</script>{% endif %}
