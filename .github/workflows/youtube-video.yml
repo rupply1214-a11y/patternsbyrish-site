@@ -24,7 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: |
-          mkdir -p /tmp/v && git fetch -q origin "$TAG" && git --work-tree=/tmp/v checkout "origin/$TAG" -- upload
+          mkdir -p /tmp/v && git fetch -q origin "$TAG" && git --work-tree=/tmp/v checkout FETCH_HEAD -- upload
           cat /tmp/v/upload/video.mp4.part* > /tmp/v/video.mp4 && mv /tmp/v/upload/meta.json /tmp/v/upload/thumb.jpg /tmp/v/ && ls -la /tmp/v
           git reset -q HEAD -- upload || true
       - name: Upload
