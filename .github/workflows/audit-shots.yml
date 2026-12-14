@@ -1,0 +1,19 @@
+name: YouTube audit screenshots
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python social/youtube/audit/shots.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add social/youtube/audit/*.png
+          git commit -m "YouTube audit screenshots [skip ci]" || echo nothing
+          git pull --rebase && git push
