@@ -103,7 +103,10 @@ def main():
     if a.date:
         todo = [r for r in sched if r["date"] == day and key(r) not in posted]
     else:
-        todo = [r for r in sorted(sched, key=lambda r: r["date"]) if r["date"] <= day and key(r) not in posted][:1]
+        todo = [r for r in sorted(sched, key=lambda r: r["date"]) if r["date"] <= day and key(r) not in posted]
+    if a.extra:
+        todo = sorted(todo, key=lambda r: (r["date"] != day, r["date"]))  # extra lane: today's reel first, then the oldest missed one
+    todo = todo[:1]
     if not todo:
         print(f"No reel to post for {day}.")
         return
