@@ -645,6 +645,8 @@ def main():
     render("studio/", "studio.html", st=film_data(), stats=stats)
     render("how-it-works/", "how.html", faqs=FAQS)
     render("about/", "about.html", stats=stats)
+    render("privacy/", "privacy.html")
+    render("terms/", "terms.html")
     # when a title changes on Etsy the page address changes too; keep every old address working
     hist_path = os.path.join(ROOT, "content", "slug_history.json")
     hist = load("content/slug_history.json", {}) or {}
