@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag holding video.mp4, meta.json and thumb.jpg"
+        description: "Branch holding upload/video.mp4.part*, meta.json and thumb.jpg"
         required: true
 permissions:
   contents: write
@@ -23,19 +23,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
-        run: mkdir -p /tmp/v && gh release download "$TAG" -D /tmp/v && ls -la /tmp/v
+        run: |
+          mkdir -p /tmp/v && git fetch -q origin "$TAG" && git --work-tree=/tmp/v checkout "origin/$TAG" -- upload
+          cat /tmp/v/upload/video.mp4.part* > /tmp/v/video.mp4 && mv /tmp/v/upload/meta.json /tmp/v/upload/thumb.jpg /tmp/v/ && ls -la /tmp/v
+          git reset -q HEAD -- upload || true
       - name: Upload
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python social/youtube/upload_video.py /tmp/v/video.mp4 /tmp/v/meta.json /tmp/v/thumb.jpg
-      - name: Remove the temporary release
+      - name: Remove the temporary branch
         if: success()
         env:
-          GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
-        run: gh release delete "$TAG" --yes --cleanup-tag
+        run: git push origin --delete "$TAG"
       - name: Remember
         if: success()
         run: |
