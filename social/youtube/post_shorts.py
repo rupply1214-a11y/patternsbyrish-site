@@ -4,6 +4,7 @@ Picks reels that already went out on Instagram (social/instagram/posted.json),
 oldest first, that are not yet on YouTube (social/youtube/posted.json).
 Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
 """
+import datetime
 import argparse, json, os, re, sys, requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -74,6 +75,7 @@ def main():
     a.add_argument("--label", default="", help="upload this reel label")
     a.add_argument("--max", type=int, default=1)
     a.add_argument("--private", action="store_true", help="upload as private (test)")
+    a.add_argument("--daily-cap", type=int, default=0, help="stop if this many uploads already happened today (India time)")
     a = a.parse_args()
     ig = load(P("social", "instagram", "posted.json"), {})
     done = load(YT_POSTED, {})
@@ -89,6 +91,14 @@ def main():
         if r["label"] in done or f"reel {r['date']} {r['label']}" not in ig:
             continue
         todo.append(r)
+    todo.sort(key=lambda r: r["date"], reverse=True)  # newest reel first, then the backlog
+    today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")
+    if a.daily_cap and not a.label:
+        left = a.daily_cap - sum(1 for v in done.values() if v.get("uploaded") == today)
+        if left <= 0:
+            print(f"Daily YouTube cap reached ({a.daily_cap} today).")
+            return
+        a.max = min(a.max, left)
     todo = todo[: a.max]
     if not todo:
         print("No reel waiting for YouTube.")
@@ -106,7 +116,7 @@ def main():
         st = v.get("status", {})
         print(f"Uploaded {r['label']} to YouTube: https://youtube.com/shorts/{v['id']} "
               f"(privacy {st.get('privacyStatus')}, upload {st.get('uploadStatus')})")
-        done[r["label"]] = dict(id=v["id"], date=r["date"], privacy=st.get("privacyStatus"))
+        done[r["label"]] = dict(id=v["id"], date=r["date"], privacy=st.get("privacyStatus"), uploaded=today)
         json.dump(done, open(YT_POSTED, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 if __name__ == "__main__":
