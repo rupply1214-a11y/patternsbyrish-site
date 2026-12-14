@@ -1,0 +1,46 @@
+name: Upload a long video to YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag holding video.mp4, meta.json and thumb.jpg"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: youtube
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Get files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: mkdir -p /tmp/v && gh release download "$TAG" -D /tmp/v && ls -la /tmp/v
+      - name: Upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python social/youtube/upload_video.py /tmp/v/video.mp4 /tmp/v/meta.json /tmp/v/thumb.jpg
+      - name: Remove the temporary release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: gh release delete "$TAG" --yes --cleanup-tag
+      - name: Remember
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/youtube/videos.json
+          git commit -m "YouTube: remember long video [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && exit 0; sleep $((i*5)); done
