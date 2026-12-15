@@ -32,6 +32,31 @@
     </div>
   </section>
 
+
+  {% if looks %}
+  <section class="rk" aria-label="The rack: shop each look">
+    <div class="wrap rk-head">
+      <p class="brand-label">The rack</p>
+      <h2>Pick it off the <em class="acc">rail</em></h2>
+      <p class="rk-note">Tap any piece to shop the look.</p>
+    </div>
+    <div class="rk-rail-wrap">
+      <span class="rk-rail" aria-hidden="true"></span>
+      <ul class="rk-rail-list">
+        {% for L in looks %}
+        <li class="rk-item" style="--d: {{ (loop.index0 % 5) * 0.35 }}s">
+          <button type="button" class="rk-hang" data-shop="{{ L.n }}" aria-label="Shop look {{ L.n }}: {{ L.p.short }}">
+            <svg class="rk-hanger" viewBox="0 0 120 52" aria-hidden="true"><path d="M60 22 V14 a7 7 0 1 1 7 -7" fill="none" stroke="#8a6a4a" stroke-width="3.2" stroke-linecap="round"/><path d="M60 22 L8 46 Q4 48 8 50 H112 Q116 48 112 46 Z" fill="#c9a27a" stroke="#8a6a4a" stroke-width="2.2" stroke-linejoin="round"/></svg>
+            <span class="rk-cloth">{% if L.sketch %}{{ skimg(L) }}{% else %}<span class="lb-crop" style="{{ L.photo_box }}"><img src="{{ L.photo }}" alt="" loading="lazy" decoding="async"></span>{% endif %}</span>
+            <span class="rk-tag"><b>{{ L.p.short }}</b><i>{{ L.p.site_price if L.p.buy_here else L.p.price }}</i></span>
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
   <section class="lb-show" aria-label="Runway looks">
     <span class="lb-thread" aria-hidden="true"></span>
     {% for L in looks %}{% set p = L.p %}
@@ -48,6 +73,7 @@
         <figure class="lk-photo">
           <span class="washi"></span>
           <a class="lb-crop" style="{{ L.photo_box }}" href="{{ u('pattern/' ~ p.slug ~ '/') }}" tabindex="-1"><img src="{{ L.photo_big }}" alt="{{ p.short }} made from the Patterns by Rish sewing pattern" loading="{{ 'eager' if loop.index <= 2 else 'lazy' }}" decoding="async"></a>
+          <button type="button" class="hs" data-shop="{{ L.n }}" aria-label="Shop this look: {{ p.short }}"><span class="hs-dot"></span><span class="hs-tip">Shop the look</span></button>
           <figcaption>the look ♡</figcaption>
         </figure>
         {{ tool(["button", "pins", "spool", "tape", "scissors", "needle"][loop.index0 % 6], "lk-sticker") }}
@@ -62,7 +88,7 @@
           <li><a href="{{ u('category/' ~ p.cat ~ '/') }}">{{ catmap[p.cat][0] }}</a></li>
         </ul>
         <p class="lk-price"><b>{{ p.price }}</b>{% if p.was %} <s>{{ p.was }}</s> <span class="sale-bit">{{ p.off }}% off today</span>{% endif %}</p>
-        <p class="lk-cta"><a class="btn" href="{{ u('pattern/' ~ p.slug ~ '/') }}">See the pattern</a>{% if p.buy_here and not pbr.test %}<a class="lk-etsy" href="{{ u('pattern/' ~ p.slug ~ '/') }}#buy">Buy for {{ p.site_price }}</a>{% elif p.etsy %}<a class="lk-etsy" href="{{ p.etsy }}" rel="noopener">Buy on Etsy</a>{% endif %}</p>
+        <p class="lk-cta"><button type="button" class="btn" data-shop="{{ L.n }}">Shop the look</button><a class="lk-etsy" href="{{ u('pattern/' ~ p.slug ~ '/') }}">See the pattern</a></p>
       </div>
     </article>
     {% endfor %}
@@ -89,6 +115,44 @@
       </ul>
     </div>
   </section>
+
+  <div class="sl" data-sl hidden>
+    <div class="sl-bg" data-sl-close></div>
+    <aside class="sl-panel" role="dialog" aria-modal="true" aria-labelledby="sl-title" tabindex="-1">
+      <button type="button" class="sl-x" data-sl-close aria-label="Close">&times;</button>
+      <div class="sl-body" data-sl-body></div>
+      <div class="sl-nav"><button type="button" data-sl-step="-1">&larr; Previous look</button><span data-sl-count></span><button type="button" data-sl-step="1">Next look &rarr;</button></div>
+    </aside>
+  </div>
+  {% for L in looks %}{% set p = L.p %}
+  <template id="sl-{{ L.n }}">
+    <p class="sl-n">Look {{ '%02d'|format(L.n) }} · Shop the look</p>
+    <div class="sl-art">
+      <span class="sl-photo"><span class="lb-crop" style="{{ L.photo_box }}"><img src="{{ L.photo_big }}" alt="{{ p.short }} made from the Patterns by Rish sewing pattern"></span></span>
+      {% if L.sketch %}<span class="sl-sketch">{{ skimg(L, "Technical sketch of the " ~ p.short) }}<i>the sketch</i></span>{% endif %}
+    </div>
+    <h2 id="sl-title" class="sl-t">{{ p.short }}</h2>
+    {% if p.sub %}<p class="sl-sub">{{ p.sub }}</p>{% endif %}
+    <ul class="sl-list">
+      <li><span>Pattern</span><b>Instant PDF download</b></li>
+      {% if p.sizes %}<li><span>Sizes</span><b>{{ p.sizes }}</b></li>{% endif %}
+      <li><span>Sew it in</span><b><a href="{{ u('fabrics/') }}#{{ L.fabric_slug }}">{{ L.fabric|lower }}</a></b></li>
+      <li><span>Category</span><b><a href="{{ u('category/' ~ p.cat ~ '/') }}">{{ catmap[p.cat][0] }}</a></b></li>
+    </ul>
+    {% if p.buy_here %}
+    <div class="buy-site">
+      <p class="sl-price"><b>{{ p.site_price }}</b> <span>here on our website</span> <s>{{ p.price }} on Etsy</s></p>
+      {% set item = {"id": p.id|string, "n": p.short, "pr": p.site_price, "i": (p.images[0].medium or p.images[0].full) if p.images else "", "s": p.slug} %}
+      <button type="button" class="btn btn-big sl-add" data-add-cart='{{ item|tojson }}'><span data-cart-label>Add to cart</span></button>
+    </div>
+    {% endif %}
+    <div class="{{ 'buy-etsy-only' if p.buy_here }}">
+      <p class="sl-price"><b>{{ p.price }}</b>{% if p.was %} <s>{{ p.was }}</s> <span class="sale-bit">{{ p.off }}% off today</span>{% endif %}</p>
+      {% if p.etsy %}<a class="btn btn-big" href="{{ p.etsy }}" rel="noopener">Buy on Etsy</a>{% endif %}
+    </div>
+    <a class="sl-more" href="{{ u('pattern/' ~ p.slug ~ '/') }}">See the full pattern details &rarr;</a>
+  </template>
+  {% endfor %}
 </div>
 <script src="{{ u('static/runway.js') }}?v={{ ver }}" defer></script>
 {% endblock %}
