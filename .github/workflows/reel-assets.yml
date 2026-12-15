@@ -34,8 +34,10 @@ jobs:
           d = json.load(open("data/listings.json"))
           want = [s.strip().upper() for s in os.environ["SKUS"].split(",") if s.strip()]
           os.makedirs("/tmp/out", exist_ok=True)
+          cat = json.load(open("static/catalog/catalog.json"))
+          idmap = {c["url"].rstrip("/").split("/")[-1]: c["sku"].upper() for c in cat}
           for l in d["listings"]:
-              sk = [s.upper() for s in (l.get("skus") or [])]
+              sk = [s.upper() for s in (l.get("skus") or [])] + [idmap.get(str(l["listing_id"]), "")]
               hit = next((w for w in want if w in sk), None)
               if not hit:
                   continue
