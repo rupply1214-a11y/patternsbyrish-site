@@ -1,0 +1,57 @@
+name: Fetch listing photos for a reel
+on:
+  workflow_dispatch:
+    inputs:
+      skus:
+        description: "Comma separated SKUs, e.g. R155,R108"
+        required: true
+      branch:
+        description: "Temporary branch to put the photos on"
+        default: "reel-assets"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pillow
+      - name: Sync listings (read only)
+        env:
+          ETSY_API_KEY: ${{ secrets.ETSY_API_KEY }}
+          ETSY_SHARED_SECRET: ${{ secrets.ETSY_SHARED_SECRET }}
+        run: python sync_etsy.py
+      - name: Download photos
+        env:
+          SKUS: ${{ inputs.skus }}
+        run: |
+          python - <<'PY'
+          import json, os, io, requests
+          from PIL import Image
+          d = json.load(open("data/listings.json"))
+          want = [s.strip().upper() for s in os.environ["SKUS"].split(",") if s.strip()]
+          os.makedirs("/tmp/out", exist_ok=True)
+          for l in d["listings"]:
+              sk = [s.upper() for s in (l.get("skus") or [])]
+              hit = next((w for w in want if w in sk), None)
+              if not hit:
+                  continue
+              os.makedirs(f"/tmp/out/{hit}", exist_ok=True)
+              for i, im in enumerate(l["images"]):
+                  b = requests.get(im["full"], timeout=60).content
+                  img = Image.open(io.BytesIO(b)).convert("RGB")
+                  img.thumbnail((1400, 1400))
+                  img.save(f"/tmp/out/{hit}/{i:02d}.jpg", quality=88)
+              print(hit, len(l["images"]), l["title"][:60])
+          PY
+      - name: Push to temporary branch
+        env:
+          BR: ${{ inputs.branch }}
+        run: |
+          cd /tmp/out && git init -q && git checkout -q -b "$BR"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "temp reel assets"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR"
