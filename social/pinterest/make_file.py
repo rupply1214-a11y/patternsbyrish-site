@@ -46,13 +46,17 @@ def clean(cap):
 
 def main(plan_path, out_csv):
     plan = json.load(open(plan_path)); idx = {x["sku"]: x for x in json.load(open(os.path.join(H, "listings_index.json"))) if x.get("sku")}
-    od = os.path.join(ROOT, "static", "pins"); os.makedirs(od, exist_ok=True); rows = []
+    od = os.path.join(ROOT, "static", "pins"); os.makedirs(od, exist_ok=True); rows = []; seen = set()
     for p in plan["pins"]:
         if p["type"] == "image":
             l = idx[p["sku"]]; ig = IG[p["sku"]]; g = garment(l["title"]); sz = sizes(l["title"])
             name = f'{p["date"]}_{p["sku"]}.jpg'
             render(os.path.join(ROOT, "social/instagram", ig["image"]), os.path.join(od, name), g + " Sewing Pattern", (f"PDF pattern · Ages {sz[4:].replace('-', '–')} · Instant download" if sz.startswith('Ages') else f"PDF pattern · Sizes {sz.replace('-', '–')} · Instant download"))
             title = (p.get("title") or f"{g} Sewing Pattern | {p['hook']}")[:100]
+            alts = iter(["Just Released PDF Pattern", "Easy Weekend Sewing Project", "Printable PDF Pattern", "Instant Download Pattern", "DIY Sewing Project", "Sew It Yourself"])
+            while title in seen:  # Pinterest rejects rows that repeat a title inside one file
+                title = f"{g} Sewing Pattern | {next(alts)}"[:100]
+            seen.add(title)
             desc = f"{p['hook']}: {clean(ig['caption'])} Instant download PDF sewing pattern, sizes {sz}, print at home on A4 or US Letter or at a copy shop on A0. By PatternsByRish on Etsy."
             kw = ", ".join(t.replace("_", " ") for t in (l.get("tags") or [])[:8])
             rows.append({"Title": title, "Media URL": f"{BASE}/static/pins/{name}", "Pinterest board": p["board"], "Thumbnail": "",

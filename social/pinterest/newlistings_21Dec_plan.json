@@ -38,7 +38,8 @@
    "time": "08:00",
    "sku": "R299",
    "board": "Winter Sewing Patterns",
-   "hook": "New Pattern: Cozy Winter Sewing Project"
+   "hook": "New Pattern: Cozy Winter Sewing Project",
+   "title": "Sweater Dress Sewing Pattern | Just Released PDF Pattern"
   },
   {
    "type": "image",
@@ -46,7 +47,8 @@
    "time": "18:00",
    "sku": "R317",
    "board": "Skirt and Pants Sewing Patterns",
-   "hook": "New Pattern: Everyday Piece to Sew"
+   "hook": "New Pattern: Everyday Piece to Sew",
+   "title": "Micro Mini Skirt Sewing Pattern | Just Released PDF Pattern"
   },
   {
    "type": "image",
@@ -54,7 +56,8 @@
    "time": "08:00",
    "sku": "R338",
    "board": "Cottagecore and Linen Sewing Patterns",
-   "hook": "New Pattern: Sweet Kids Outfit to Sew"
+   "hook": "New Pattern: Sweet Kids Outfit to Sew",
+   "title": "Girls Maxi Skirt Sewing Pattern | Just Released PDF Pattern"
   },
   {
    "type": "image",
@@ -62,7 +65,8 @@
    "time": "18:00",
    "sku": "R302",
    "board": "Cottagecore and Linen Sewing Patterns",
-   "hook": "New Pattern: Sweet Kids Outfit to Sew"
+   "hook": "New Pattern: Sweet Kids Outfit to Sew",
+   "title": "Girls Peter Pan Collar Dress Sewing Pattern | Just Released PDF Pattern"
   },
   {
    "type": "image",
@@ -102,7 +106,8 @@
    "time": "08:00",
    "sku": "R299",
    "board": "Winter Sewing Patterns",
-   "hook": "Cozy Winter Sewing Project"
+   "hook": "Cozy Winter Sewing Project",
+   "title": "Sweater Dress Sewing Pattern | Easy Weekend Sewing Project"
   },
   {
    "type": "image",
@@ -110,7 +115,8 @@
    "time": "18:00",
    "sku": "R317",
    "board": "Skirt and Pants Sewing Patterns",
-   "hook": "Everyday Piece to Sew"
+   "hook": "Everyday Piece to Sew",
+   "title": "Micro Mini Skirt Sewing Pattern | Easy Weekend Sewing Project"
   },
   {
    "type": "image",
@@ -118,7 +124,8 @@
    "time": "08:00",
    "sku": "R338",
    "board": "Cottagecore and Linen Sewing Patterns",
-   "hook": "Sweet Kids Outfit to Sew"
+   "hook": "Sweet Kids Outfit to Sew",
+   "title": "Girls Maxi Skirt Sewing Pattern | Easy Weekend Sewing Project"
   },
   {
    "type": "image",
@@ -126,7 +133,8 @@
    "time": "18:00",
    "sku": "R302",
    "board": "Cottagecore and Linen Sewing Patterns",
-   "hook": "Sweet Kids Outfit to Sew"
+   "hook": "Sweet Kids Outfit to Sew",
+   "title": "Girls Peter Pan Collar Dress Sewing Pattern | Easy Weekend Sewing Project"
   }
  ]
 }
