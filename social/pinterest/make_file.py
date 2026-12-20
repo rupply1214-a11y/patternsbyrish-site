@@ -63,7 +63,7 @@ def main(plan_path, out_csv):
                          "Description": desc[:500], "Link": (CAT.get(p["sku"]) or {}).get("link") or l["url"], "Publish date": f'{p["date"]}T{p["time"]}:00', "Keywords": kw})
         else:
             r = REELS[p["reel"]]; num = r["label"].split("_")[0]
-            link = idx[p["sku"]]["url"] if p.get("sku") else "https://patternsbyrish.etsy.com"
+            link = ((CAT.get(p["sku"]) or {}).get("link") or idx[p["sku"]]["url"]) if p.get("sku") else "https://patternsbyrish.etsy.com"
             rows.append({"Title": p["title"][:100], "Media URL": f"{BASE}/static/reels/{num}.mp4", "Pinterest board": p["board"],
                          "Thumbnail": f"{BASE}/static/reels/{num}.jpg", "Description": p["desc"][:500], "Link": link,
                          "Publish date": f'{p["date"]}T{p["time"]}:00', "Keywords": p["kw"]})
