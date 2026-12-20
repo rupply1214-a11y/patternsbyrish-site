@@ -51,7 +51,7 @@ def main(plan_path, out_csv):
         if p["type"] == "image":
             l = idx[p["sku"]]; ig = IG[p["sku"]]; g = garment(l["title"]); sz = sizes(l["title"])
             name = f'{p["date"]}_{p["sku"]}.jpg'
-            render(os.path.join(ROOT, "social/instagram", ig["image"]), os.path.join(od, name), g + " Sewing Pattern", f"PDF pattern · Sizes {sz.replace('-', '–')} · Instant download")
+            render(os.path.join(ROOT, "social/instagram", ig["image"]), os.path.join(od, name), g + " Sewing Pattern", (f"PDF pattern · Ages {sz[4:].replace('-', '–')} · Instant download" if sz.startswith('Ages') else f"PDF pattern · Sizes {sz.replace('-', '–')} · Instant download"))
             title = (p.get("title") or f"{g} Sewing Pattern | {p['hook']}")[:100]
             desc = f"{p['hook']}: {clean(ig['caption'])} Instant download PDF sewing pattern, sizes {sz}, print at home on A4 or US Letter or at a copy shop on A0. By PatternsByRish on Etsy."
             kw = ", ".join(t.replace("_", " ") for t in (l.get("tags") or [])[:8])
