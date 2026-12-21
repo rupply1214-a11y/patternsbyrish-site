@@ -69,6 +69,7 @@ def main():
     ap.add_argument("--date", default="")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--extra", action="store_true", help="post from extra.json (occasional Claude-made reels)")
+    ap.add_argument("--timed", action="store_true", help="post tonight's reel early if its schedule entry has an 'at' time (HH:MM India time)")
     a = ap.parse_args()
     sched = load(os.path.join(HERE, "extra.json" if a.extra else "schedule.json"), [])
     if a.check:
@@ -78,6 +79,20 @@ def main():
         pi.check()
         return
     night, is_open = pi.posting_night()
+    if a.timed:
+        # A reel with "at": "19:00" goes out at that time instead of the usual ~10 pm run
+        now = dt.datetime.now(ZoneInfo("Asia/Kolkata"))
+        today = now.date().isoformat()
+        r = next((r for r in sched if r["date"] == today and r.get("at")), None)
+        if not r:
+            print(f"No timed reel for {today}.")
+            return
+        hh, mm = map(int, r["at"].split(":"))
+        if now < now.replace(hour=hh, minute=mm, second=0, microsecond=0) - dt.timedelta(minutes=15):
+            print(f"{r['label']} is set for {r['at']}; too early ({now:%H:%M}).")
+            return
+        a.date = today
+        night = today
     gated = not a.date and not a.extra
     if gated:
         if not is_open:
@@ -131,7 +146,7 @@ def main():
                 print(f"Facebook not posted for {k}: {e}")
             with open(POSTED, "w", encoding="utf-8") as f:
                 json.dump(posted, f, indent=1)
-    if gated and any(key(r) in posted for r in todo):
+    if (gated or a.timed) and any(key(r) in posted for r in todo):
         pi.mark_night(LAST, night)
     if tipgate and any(key(r) in posted for r in todo):
         pi.mark_night(LAST_TIP, day)

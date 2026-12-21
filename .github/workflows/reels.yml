@@ -5,6 +5,7 @@ on:
     - cron: "23 16,19,22,1 * * *"  # tries 10 pm, 1 am, 4 am, 7 am India time; the script posts one reel per night (6 pm - 9 am)
     - cron: "47 23 * * *"   # extra ASMR reels: ~5:15 am India time, posts only the reel dated today (every 2 days)
     - cron: "47 1,2 * * *"  # ...retries ~7:15 and 8:15 am India time
+    - cron: "17 13,14 * * *"  # ~6:47 and 7:47 pm India time: posts a reel early only if its entry has an "at" time
   workflow_dispatch:
     inputs:
       mode:
@@ -44,6 +45,7 @@ jobs:
           SCHED: ${{ github.event.schedule }}
         run: |
           if [ "$SCHED" = "47 23 * * *" ] || [ "$SCHED" = "47 1,2 * * *" ] || [ "$MODE" = "extra" ]; then python social/reels/post_reels.py --extra --date "$POST_DATE"; exit $?; fi
+          if [ "$SCHED" = "17 13,14 * * *" ]; then python social/reels/post_reels.py --timed; exit $?; fi
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$MODE" = "check" ]; then
             python social/reels/post_reels.py --check
           else
