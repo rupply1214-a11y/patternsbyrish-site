@@ -53,15 +53,7 @@ jobs:
         if: always()
         run: |
           if [ -n "$(git status --porcelain social/instagram/posted.json social/instagram/last_reel_night.txt social/instagram/last_tip_day.txt)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add social/instagram/posted.json social/instagram/last_reel_night.txt social/instagram/last_tip_day.txt
-            git commit -m "Reels: remember posted [skip ci]"
-            for i in 1 2 3 4 5; do
-              git pull --rebase -X theirs -q && git push && exit 0
-              echo "push failed, retry $i"; sleep $((i*5))
-            done
-            echo "::error::Could not save posted.json"; exit 1
+            python social/save_posted.py "Reels: remember posted [skip ci]" social/instagram/posted.json social/instagram/last_reel_night.txt social/instagram/last_tip_day.txt
           fi
       - name: Upload to YouTube Shorts
         if: ${{ always() && inputs.mode != 'check' }}
@@ -71,13 +63,8 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
-          git pull --rebase -q || true
+          git fetch -q origin main && git reset -q --hard origin/main || true
           python social/youtube/post_shorts.py --max 1 --daily-cap 3
           if [ -n "$(git status --porcelain social/youtube/posted.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add social/youtube/posted.json
-            git commit -m "YouTube: remember uploaded [skip ci]"
-            for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && exit 0; sleep $((i*5)); done
-            exit 1
+            python social/save_posted.py "YouTube: remember uploaded [skip ci]" social/youtube/posted.json
           fi
