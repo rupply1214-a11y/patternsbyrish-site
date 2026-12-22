@@ -1,0 +1,52 @@
+{
+ "pins": [
+  {
+   "type": "image",
+   "date": "2026-12-23",
+   "time": "11:00",
+   "sku": "R335",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "New Pattern: Easy Toddler Top to Sew"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-25",
+   "time": "11:00",
+   "sku": "R335",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Beginner Sewing Project for Kids"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-27",
+   "time": "11:00",
+   "sku": "R335",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Sew a Linen Summer Top for Girls"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-29",
+   "time": "11:00",
+   "sku": "R335",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "New Pattern: Easy Toddler Top to Sew"
+  },
+  {
+   "type": "image",
+   "date": "2026-12-31",
+   "time": "11:00",
+   "sku": "R335",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Beginner Sewing Project for Kids"
+  },
+  {
+   "type": "image",
+   "date": "2027-01-02",
+   "time": "11:00",
+   "sku": "R335",
+   "board": "Cottagecore and Linen Sewing Patterns",
+   "hook": "Sew a Linen Summer Top for Girls"
+  }
+ ]
+}
