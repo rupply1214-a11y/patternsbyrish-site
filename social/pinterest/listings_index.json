@@ -3330,7 +3330,7 @@
 "url": "https://www.etsy.com/listing/4514959437",
 "title": "Mens Linen Wide Leg Pants Sewing Pattern PDF, Relaxed Fit Trousers, Pleated, Pockets, XS-5XL",
 "views": 3148,
-"favs": 233,
+"favs": 234,
 "created": 1780371680,
 "img": "https://i.etsystatic.com/63693525/r/il/6bac0d/8087389328/il_fullxfull.8087389328_k6ay.jpg",
 "tags": [
@@ -4600,6 +4600,31 @@
 ]
 },
 {
+"sku": "R335",
+"id": 4636843761,
+"url": "https://www.etsy.com/listing/4636843761",
+"title": "Girls Top Sewing Pattern PDF, Toddler Linen Tank, Sleeveless Summer Blouse, Beginner, Ages 2-6",
+"views": 0,
+"favs": 0,
+"created": 1796892628,
+"img": "https://i.etsystatic.com/63693525/r/il/db53f7/9015120776/il_fullxfull.9015120776_nf5u.jpg",
+"tags": [
+"girls top pattern",
+"toddler top pattern",
+"kids top pattern",
+"girls blouse pattern",
+"tank top pattern",
+"girls linen top",
+"linen top pattern",
+"kids tank top",
+"girls summer top",
+"kids sewing pattern",
+"girls sewing pattern",
+"easy top pattern",
+"pdf sewing pattern"
+]
+},
+{
 "sku": "R338",
 "id": 4636785745,
 "url": "https://www.etsy.com/listing/4636785745",
@@ -4671,31 +4696,6 @@
 "plus size patterns",
 "beginner patterns",
 "digital pattern pdf",
-"pdf sewing pattern"
-]
-},
-{
-"sku": "R335",
-"id": 4636843761,
-"url": "https://www.etsy.com/listing/4636843761",
-"title": "Girls Top Sewing Pattern PDF, Toddler Linen Tank, Sleeveless Summer Blouse, Beginner, Ages 2-6",
-"views": 0,
-"favs": 0,
-"created": 0,
-"img": "https://rupply1214-a11y.github.io/patternsbyrish-site/static/catalog/R335.jpg",
-"tags": [
-"girls top pattern",
-"toddler top pattern",
-"linen tank top",
-"kids sewing pattern",
-"girls sewing pattern",
-"sleeveless top",
-"toddler blouse",
-"kids top pdf",
-"beginner sewing",
-"summer top pattern",
-"girls linen top",
-"easy kids pattern",
 "pdf sewing pattern"
 ]
 }
