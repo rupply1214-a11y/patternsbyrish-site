@@ -57,7 +57,7 @@ def main(plan_path, out_csv):
             while title in seen:  # Pinterest rejects rows that repeat a title inside one file
                 title = f"{g} Sewing Pattern | {next(alts)}"[:100]
             seen.add(title)
-            desc = f"{p['hook']}: {clean(ig['caption'])} Instant download PDF sewing pattern, sizes {sz}, print at home on A4 or US Letter or at a copy shop on A0. By PatternsByRish on Etsy."
+            desc = f"{p['hook']}: {clean(ig['caption'])} Instant download PDF sewing pattern, {("for ages " + sz[4:].strip().replace("-", "–")) if sz.startswith("Age") else ("sizes " + sz)}, print at home on A4 or US Letter or at a copy shop on A0. By PatternsByRish on Etsy."
             kw = ", ".join(t.replace("_", " ") for t in (l.get("tags") or [])[:8])
             rows.append({"Title": title, "Media URL": f"{BASE}/static/pins/{name}", "Pinterest board": p["board"], "Thumbnail": "",
                          "Description": desc[:500], "Link": (CAT.get(p["sku"]) or {}).get("link") or l["url"], "Publish date": f'{p["date"]}T{p["time"]}:00', "Keywords": kw})
