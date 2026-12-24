@@ -1,0 +1,29 @@
+name: List bundle SKUs (read only)
+on:
+  workflow_dispatch:
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - env:
+          ETSY_API_KEY: ${{ secrets.ETSY_API_KEY }}
+          ETSY_SHARED_SECRET: ${{ secrets.ETSY_SHARED_SECRET }}
+        run: python sync_etsy.py
+      - run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('data/listings.json'))
+          L=d['listings'] if isinstance(d,dict) else d
+          print('ACTIVE', len(L))
+          rows=[]
+          for x in L:
+              sk=x.get('skus') or []
+              rows.append((','.join(sk), x.get('title','')[:90]))
+          for r in sorted(rows):
+              if 'BUN' in r[0].upper() or 'bundle' in r[1].lower(): print('ROW', r[0], '|', r[1])
+          PY
