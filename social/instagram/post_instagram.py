@@ -13,6 +13,7 @@ Images are read by Instagram from this public repository (raw.githubusercontent.
 import argparse
 import datetime as dt
 import json
+import re
 import os
 import sys
 import time
@@ -48,6 +49,69 @@ def api(method, path, **params):
     return body
 
 
+# Facebook: no hashtags, no outside link in the post text (Facebook shows link posts to fewer people).
+# Hashtags become a plain keyword line people search for; the shop link goes in the first comment.
+KW_SKIP = {"memade", "isew", "sewist", "sewersofinstagram", "sewingreels", "asmr", "aesthetic", "satisfying",
+           "oddlysatisfying", "satisfyingvideos", "fromscratch", "goldenhour", "beachvibes", "roadtrip", "space",
+           "racecar", "monstertruck", "modeltrain", "tinypeople", "diorama", "pov", "unboxing"}
+KW_WORDS = ["sewing", "pattern", "patterns", "pdf", "dress", "dresses", "making", "spring", "fashion", "summer", "winter",
+            "top", "tops", "blouse", "for", "men", "mens", "wear", "plus", "size", "layering", "season", "plans", "humor",
+            "vintage", "machine", "life", "love", "miniature", "world", "skirt", "diy", "pants", "trouser", "singer",
+            "antique", "kids", "fun", "cottagecore", "jumpsuit", "one", "piece", "outfit", "wedding", "guest", "occasion",
+            "new", "handmade", "wardrobe", "girls", "abaya", "modest", "hijab", "ramadan", "ren", "faire", "renaissance",
+            "fabric", "slow", "sustainable", "christmas", "tailoring", "party", "holiday", "valentines", "date", "night",
+            "tiny", "linen", "beginner", "hoodie", "cozy", "style", "living", "mistakes", "treadle", "cutting", "room",
+            "process", "zipper", "denim", "jacket", "patchwork", "quilting", "toddler", "peter", "pan", "collar", "twirl",
+            "circle", "shorts", "pajama", "pajamas", "sleepwear", "year", "student", "design", "school", "tools", "fashionschool",
+            "unboxing", "dressmaking", "menswear", "pantspattern"]
+
+def _split(tag):
+    t = tag.lower(); out = []; i = 0
+    while i < len(t):
+        for w in sorted(KW_WORDS, key=len, reverse=True):
+            if t.startswith(w, i):
+                out.append(w); i += len(w); break
+        else:
+            return None
+    return " ".join(out)
+
+
+def fb_text(caption):
+    """Facebook version of a caption: no hashtags, no links; hashtags turned into a keyword line."""
+    tags = re.findall(r"#(\w+)", caption)
+    body = re.sub(r"#\w+", "", caption)
+    lines = [l.rstrip() for l in body.splitlines()]
+    lines = [l for l in lines if not re.search(r"https?://|etsy\.com", l)]
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    kws = []
+    for t in tags:
+        if t.lower() in KW_SKIP or re.search(r"\d", t):
+            continue
+        k = _split(t)
+        if k and k not in kws:
+            kws.append(k)
+    if "pdf sewing pattern" not in kws:
+        kws.append("pdf sewing pattern")
+    text += "\n\nShop link in the first comment 👇"
+    if kws:
+        text += "\n\n" + ", ".join(kws[:10])
+    return text
+
+
+def link_of(caption):
+    m = re.search(r"https?://\S+", caption)
+    return m.group(0) if m else "https://patternsbyrish.etsy.com"
+
+
+def fb_comment_link(obj_id, caption):
+    """Put the shop link as the first comment. Never fails the run."""
+    try:
+        api("POST", f"{obj_id}/comments", message=f"🛒 Get the PDF sewing pattern here: {link_of(caption)}")
+        print(f"Added the shop link as the first comment on {obj_id}.")
+    except Exception as e:
+        print(f"Could not add the link comment on {obj_id}: {e}")
+
+
 START_DATE = "2026-11-16"  # automatic posting starts on this day (India time)
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID") or "1331685616683803"  # Facebook Page "Patterns by Rish"
 
@@ -65,8 +129,11 @@ def check():
 
 
 def publish_facebook(post, image_url):
-    r = api("POST", f"{FB_PAGE_ID}/photos", url=image_url, message=post.get("fb_caption") or post["caption"], published="true")
-    return r.get("post_id") or r["id"]
+    cap = post.get("fb_caption") or post["caption"]
+    r = api("POST", f"{FB_PAGE_ID}/photos", url=image_url, message=fb_text(cap), published="true")
+    pid = r.get("post_id") or r["id"]
+    fb_comment_link(pid, cap)
+    return pid
 
 
 def publish(post):

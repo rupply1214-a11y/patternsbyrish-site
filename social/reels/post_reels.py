@@ -56,11 +56,13 @@ def publish_fb(r):
         if up.status_code >= 400:
             raise RuntimeError(f"upload: {up.text[:200]}")
         pi.api("POST", f"{page}/video_reels", upload_phase="finish", video_id=vid,
-               video_state="PUBLISHED", description=r["fb_caption"])
+               video_state="PUBLISHED", description=pi.fb_text(r["fb_caption"]))
+        pi.fb_comment_link(vid, r["fb_caption"])
         return f"reel {vid}"
     except Exception as e:  # fall back to a normal Page video
         print(f"Facebook Reel route did not work ({e}); posting as a Page video instead.")
-        v = pi.api("POST", f"{page}/videos", file_url=r["video"], description=r["fb_caption"], published="true")
+        v = pi.api("POST", f"{page}/videos", file_url=r["video"], description=pi.fb_text(r["fb_caption"]), published="true")
+        pi.fb_comment_link(v["id"], r["fb_caption"])
         return f"video {v['id']}"
 
 
