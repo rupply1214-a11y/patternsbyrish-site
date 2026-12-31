@@ -1,0 +1,16 @@
+name: Link Hub covers (temporary)
+on:
+  push:
+    branches: [link-hub-covers]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow && python get.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add covers && git commit -m "Etsy cover images for Link Hub" && git push
