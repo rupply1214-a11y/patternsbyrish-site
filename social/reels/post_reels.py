@@ -140,7 +140,9 @@ def main():
         finally:
             with open(POSTED, "w", encoding="utf-8") as f:
                 json.dump(posted, f, indent=1)
-        if f"fb {k}" not in posted:
+        if os.environ.get("POST_TO_FACEBOOK", "yes").lower() != "yes":
+            print(f"Facebook reel skipped for {k}: Instagram crossposts reels to the Page itself (test from 2 Jan 2027).")
+        elif f"fb {k}" not in posted:
             try:
                 posted[f"fb {k}"] = publish_fb(r)
                 print(f"Posted {k} to the Facebook Page ({posted[f'fb {k}']}).")

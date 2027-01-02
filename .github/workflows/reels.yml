@@ -41,7 +41,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode }}
           POST_DATE: ${{ inputs.date }}
-          POST_TO_FACEBOOK: "yes"
+          POST_TO_FACEBOOK: "no"  # test: Instagram crossposts reels to the Page (Accounts Center, 2 Jan 2027)
           SCHED: ${{ github.event.schedule }}
         run: |
           if [ "$SCHED" = "47 23 * * *" ] || [ "$SCHED" = "47 1,2 * * *" ] || [ "$MODE" = "extra" ]; then python social/reels/post_reels.py --extra --date "$POST_DATE"; exit $?; fi
