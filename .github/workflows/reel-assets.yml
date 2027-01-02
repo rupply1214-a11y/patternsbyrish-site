@@ -48,6 +48,24 @@ jobs:
                   img.thumbnail((1400, 1400))
                   img.save(f"/tmp/out/{hit}/{i:02d}.jpg", quality=88)
               print(hit, len(l["images"]), l["title"][:60])
+          # Fallback: a just-published listing is not in the shop's active list yet; fetch its photos by listing id
+          import sys; sys.path.insert(0, ".")
+          from sync_etsy import Etsy, api_key
+          e = Etsy(api_key())
+          for w in want:
+              if os.path.isdir(f"/tmp/out/{w}"):
+                  continue
+              lid = next((k for k, v in idmap.items() if v == w), None)
+              if not lid:
+                  continue
+              ims = e.get(f"/listings/{lid}/images").get("results") or []
+              os.makedirs(f"/tmp/out/{w}", exist_ok=True)
+              for i, im in enumerate(sorted(ims, key=lambda x: x.get("rank", 0))):
+                  b = requests.get(im["url_fullxfull"], timeout=60).content
+                  img = Image.open(io.BytesIO(b)).convert("RGB")
+                  img.thumbnail((1400, 1400))
+                  img.save(f"/tmp/out/{w}/{i:02d}.jpg", quality=88)
+              print(w, "by listing id", lid, len(ims))
           PY
       - name: Push to temporary branch
         env:
