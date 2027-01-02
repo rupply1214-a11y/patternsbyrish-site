@@ -76,10 +76,16 @@ def _split(tag):
     return " ".join(out)
 
 
-def fb_text(caption):
-    """Facebook version of a caption: no hashtags, no links; hashtags turned into a keyword line."""
+def fb_text(caption, drop_hook=False):
+    """Facebook version of a caption: no hashtags, no links; hashtags turned into a keyword line.
+    drop_hook: leave out the first (seasonal, reused) hook line, so every Facebook photo post opens with its own
+    product sentence; Facebook shows repeated, templated posts to fewer people."""
     tags = re.findall(r"#(\w+)", caption)
     body = re.sub(r"#\w+", "", caption)
+    if drop_hook:
+        parts = body.strip().split("\n\n", 1)
+        if len(parts) == 2 and len(parts[0]) < 90:
+            body = parts[1]
     lines = [l.rstrip() for l in body.splitlines()]
     lines = [l for l in lines if not re.search(r"https?://|etsy\.com", l)]
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
@@ -92,7 +98,7 @@ def fb_text(caption):
             kws.append(k)
     if "pdf sewing pattern" not in kws:
         kws.append("pdf sewing pattern")
-    text += "\n\nShop link in the first comment 👇"
+    text += "\n\n🔎 Find it on Etsy: search PatternsByRish"
     if kws:
         text += "\n\n" + ", ".join(kws[:10])
     return text
@@ -130,7 +136,7 @@ def check():
 
 def publish_facebook(post, image_url):
     cap = post.get("fb_caption") or post["caption"]
-    r = api("POST", f"{FB_PAGE_ID}/photos", url=image_url, message=fb_text(cap), published="true")
+    r = api("POST", f"{FB_PAGE_ID}/photos", url=image_url, message=fb_text(cap, drop_hook=True), published="true")
     pid = r.get("post_id") or r["id"]
     fb_comment_link(pid, cap)
     return pid
